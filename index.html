@@ -3,20 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sai Ram | AI Infrastructure and Platform Architect</title>
-<meta name="description" content="Sai Ram, AI infrastructure and platform architect. Inference cost engineering, Kubernetes, GPU platforms. Chennai, India.">
+<title>Sai Ram | vLLM and GPU serving on Kubernetes</title>
+<meta name="description" content="Sai Ram, AI infrastructure engineer. vLLM and GPU serving on Kubernetes and AWS EKS, inference cost and autoscaling. Contract work, Chennai, India.">
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 <main>
   <h1>Sai Ram</h1>
-  <p class="lede">AI Infrastructure and Platform Architect &middot; Chennai, India</p>
+  <p class="lede">AI infrastructure engineer, vLLM and GPU serving on Kubernetes &middot; Chennai, India</p>
 
-  <p>I help engineering teams measure what each AI workload costs per successful task and
-  compare the options against their quality and latency targets: a managed model API, their own
-  GPUs, or a mix. I have 15+ years of experience in infrastructure and platform engineering. I hold CKA and CKS and contribute to
-  <a href="https://github.com/kedacore/keda/pulls?q=is%3Apr+author%3Avjsairam+is%3Amerged">KEDA</a>,
-  the Kubernetes autoscaler.</p>
+  <p>On a consulting engagement I designed a vLLM serving stack on AWS EKS and cut
+  inference compute cost by about 40% by moving eligible workloads to Spot GPUs with graceful interruption
+  handling. I have 15 years of experience in infrastructure and platform engineering, hold CKA and CKS, and have merged work in
+  <a href="https://github.com/NVIDIA/k8s-device-plugin/pulls?q=is%3Apr+author%3Avjsairam+is%3Amerged">NVIDIA's Kubernetes device plugin</a>,
+  <a href="https://github.com/llm-d/llm-d-router/pull/3414">llm-d</a> and
+  <a href="https://github.com/kedacore/keda/pulls?q=is%3Apr+author%3Avjsairam+is%3Amerged">KEDA</a>.</p>
 
   <h2>Try it</h2>
   <p><a href="explorer/">AI inference cost explorer</a>: hosted model API, your own GPU, or a
@@ -31,7 +32,7 @@
   a private vLLM service, or a policy-routed hybrid is the lower-cost choice after quality,
   latency, security, and reliability constraints are applied. Eight published runs so far,
   measured with Prometheus, Grafana, and DCGM, including autoscaling under load with KEDA.
-  Every number in it carries a date, a source, and a comparison boundary.</p>
+  Each result lists its date and source.</p>
 
   <h2>Notes</h2>
   <p><a href="notes/vllm-startup/">Where 7m 40s of vLLM startup went</a>: one KEDA scale-up,
@@ -44,9 +45,11 @@
   the <a href="inferaudit/sample/">sample report</a>, built from a reconstructed snapshot of my lab.</p>
 
   <h2>Work with me</h2>
-  <p>The <a href="assessment/">AI workload cost assessment</a> takes five working days on one
-  workload and ends with a written recommendation, which may be to keep your current setup. I also take on serving stack reviews and platform builds. Write to me with a
-  line about the workload and what it runs on today.</p>
+  <p>I start with one model service and measure response time, errors, idle GPU time and compute cost. Then I test
+  one change in staging, such as scaling down at quiet hours or moving to Spot GPUs, and check that it can be rolled
+  back. You keep the load test and the dashboard. If you're still choosing between a managed model API and your own
+  GPUs, see the <a href="assessment/">AI workload cost assessment</a>. Email me with the model, what it runs on and
+  what you want to improve.</p>
 
   <div class="contact">
     <a href="mailto:sai@vjsairam.com">sai@vjsairam.com</a>
