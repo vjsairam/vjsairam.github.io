@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amazon EKS upgrade readiness assessment | Sai Ram</title>
+<meta name="description" content="Decide which clusters to upgrade first, what could block the change and how to verify that applications still work.">
+<link rel="canonical" href="https://vjsairam.com/assessment/eks/">
+<link rel="alternate" type="application/rss+xml" title="Sai Ram | Engineering notes" href="https://vjsairam.com/notes/feed.xml">
+<meta property="og:url" content="https://vjsairam.com/assessment/eks/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Amazon EKS upgrade readiness assessment | Sai Ram">
+<meta property="og:description" content="Decide which clusters to upgrade first, what could block the change and how to verify that applications still work.">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<main>
+  <nav class="mast" aria-label="Main"><a href="../../">Sai Ram</a>
+    <a href="../../services/">Services</a>
+    <a href="../../tools/">Tools</a>
+    <a href="../../notes/">Notes</a></nav>
+  <p class="crumb"><a href="../../services/">All consulting services</a></p>
+  <h1>Amazon EKS upgrade readiness assessment</h1>
+  <p class="lede">Decide which clusters to upgrade first, what could block the change and how to verify that applications still work.</p>
+
+  <h2>When this helps</h2>
+  <p>You have an approaching support deadline, or your bill already includes a premium for older clusters. The team needs a change window and evidence that a representative workload can move safely.</p>
+  <h2>What I check</h2>
+  <ol class="steps">
+    <li>Map cluster versions, owners and support dates from an agreed inventory. Calculate the incremental charge for the planned delay.</li>
+    <li>Review upgrade insights, removed APIs, add-on versions and node compatibility for the next version.</li>
+    <li>Agree on a critical user action and expected response. Rehearse the workload in staging and check recovery after an intentionally faulty application release.</li>
+  </ol>
+  <h2>What you receive</h2>
+  <p>A prioritized cluster list, a decision for each proposed change, unresolved blockers with owners, and repeatable checks for the change window. I document application recovery separately from the available options for the managed control plane. Production changes require separate agreement.</p>
+  <h2>Example decision</h2>
+  <p>In my <a href="https://github.com/vjsairam/eks-upgrade-readiness-lab/blob/main/evidence/assessment.md">sample assessment</a>, a synthetic cluster costs an extra $360 over 30 days. I put it on hold pending a networking add-on review, application tests and a recovery rehearsal.</p>
+  <p><a href="../../eks-cost/">Estimate your EKS premium</a> or read <a href="../../notes/eks-upgrade-testing/">how a healthy release returned the wrong order</a>.</p>
+  <div class="cta">
+    <p>Tell me your approximate cluster count, oldest Kubernetes version and target change window. Include your time zone. Please leave out credentials, private keys and production data.</p>
+    <p><a class="button" href="mailto:sai@vjsairam.com?subject=EKS%20upgrade%20assessment%20call">Request a call by email</a></p>
+  </div>
+  <p class="note">We agree on data handling before sharing any records. My <a href="../#data">data retention and deletion terms</a> apply.</p>
+
+  <footer class="contact">
+    <a href="mailto:sai@vjsairam.com">sai@vjsairam.com</a>
+    <a href="https://github.com/vjsairam">GitHub</a>
+    <a href="../../notes/feed.xml">RSS</a>
+  </footer>
+</main>
+</body>
+</html>

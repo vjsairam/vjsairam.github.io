@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why NGINX served the old certificate after cert-manager renewed it | Sai Ram</title>
+<meta name="description" content="The issuer recorded revision 2 while a fresh HTTPS connection still received revision 1. I tested which checks could catch that gap before closing a renewal ticket.">
+<link rel="canonical" href="https://vjsairam.com/notes/certificate-renewal/">
+<link rel="alternate" type="application/rss+xml" title="Sai Ram | Engineering notes" href="https://vjsairam.com/notes/feed.xml">
+<meta property="og:url" content="https://vjsairam.com/notes/certificate-renewal/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Why NGINX served the old certificate after cert-manager renewed it | Sai Ram">
+<meta property="og:description" content="The issuer recorded revision 2 while a fresh HTTPS connection still received revision 1. I tested which checks could catch that gap before closing a renewal ticket.">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<main>
+  <nav class="mast" aria-label="Main"><a href="../../">Sai Ram</a>
+    <a href="../../services/">Services</a>
+    <a href="../../tools/">Tools</a>
+    <a href="../../notes/">Notes</a></nav>
+  <p class="crumb"><a href="../">Engineering notes</a> &middot; <time datetime="2026-12-20">20 December 2026</time></p>
+  <h1>Why NGINX served the old certificate after cert-manager renewed it</h1>
+  <p class="lede">The issuer recorded revision 2 while a fresh HTTPS connection still received revision 1. I tested which checks could catch that gap before closing a renewal ticket.</p>
+
+  <h2>Two different records</h2>
+  <p>In a local Kubernetes cluster, I gave a synthetic orders service a certificate from a private lab CA. I recorded the owner, hostname, certificate revision and leaf fingerprint. Then I forced renewal with <code>cmctl</code>. NGINX was serving a snapshot of the first certificate, so changing the issuer record left the running gateway untouched.</p>
+  <p>Both certificates were valid for the hostname. A successful trust check and a healthy HTTP response were possible with either one. I needed to compare what cert-manager issued with what NGINX actually presented.</p>
+  <h2>Five observations from the same endpoint</h2>
+  <table>
+    <thead><tr><th>Phase</th><th>Issued</th><th>Served</th><th>Release</th></tr></thead>
+    <tbody>
+      <tr><td>Initial</td><td>1</td><td>1</td><td>Pass</td></tr>
+      <tr><td>Renewal</td><td>2</td><td>1</td><td>Hold</td></tr>
+      <tr><td>Deploy</td><td>2</td><td>2</td><td>Pass</td></tr>
+      <tr><td>Roll back</td><td>2</td><td>1</td><td>Hold</td></tr>
+      <tr><td>Restore</td><td>2</td><td>2</td><td>Pass</td></tr>
+    </tbody>
+  </table>
+  <p class="source">The served revision is inferred from the leaf certificate's SHA-256 fingerprint. See the <a href="https://github.com/vjsairam/crypto-agility-platform-lab/blob/main/evidence/report.md">recorded fingerprints</a> and <a href="https://github.com/vjsairam/crypto-agility-platform-lab">lab setup</a>.</p>
+  <h2>What closes the ticket?</h2>
+  <p>After rollout, open a fresh connection using the intended hostname and trust store, check the leaf against the approved certificate and verify the application response. Repeat after any recovery action. In this lab the rollback restored service with a valid certificate, but reopened the deployment mismatch.</p>
+  <p>My test covered one gateway. For a service behind several load balancers, list the places where TLS terminates and the approved certificate for each. A single successful connection can miss a stale replica.</p>
+  <div class="cta">
+    <p>Need to verify certificate deployment across services? <a href="../../assessment/certificates/">See the assessment</a>.</p>
+  </div>
+
+  <footer class="contact">
+    <a href="mailto:sai@vjsairam.com">sai@vjsairam.com</a>
+    <a href="https://github.com/vjsairam">GitHub</a>
+    <a href="../../notes/feed.xml">RSS</a>
+  </footer>
+</main>
+</body>
+</html>

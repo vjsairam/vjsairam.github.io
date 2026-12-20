@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kubernetes upgrade testing when HTTP 200 hides a broken order | Sai Ram</title>
+<meta name="description" content="I ran the same Helm release on three Kubernetes versions. Every readiness check passed, even when the application returned the wrong order.">
+<link rel="canonical" href="https://vjsairam.com/notes/eks-upgrade-testing/">
+<link rel="alternate" type="application/rss+xml" title="Sai Ram | Engineering notes" href="https://vjsairam.com/notes/feed.xml">
+<meta property="og:url" content="https://vjsairam.com/notes/eks-upgrade-testing/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Kubernetes upgrade testing when HTTP 200 hides a broken order | Sai Ram">
+<meta property="og:description" content="I ran the same Helm release on three Kubernetes versions. Every readiness check passed, even when the application returned the wrong order.">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<main>
+  <nav class="mast" aria-label="Main"><a href="../../">Sai Ram</a>
+    <a href="../../services/">Services</a>
+    <a href="../../tools/">Tools</a>
+    <a href="../../notes/">Notes</a></nav>
+  <p class="crumb"><a href="../">Engineering notes</a> &middot; <time datetime="2026-12-20">20 December 2026</time></p>
+  <h1>Kubernetes upgrade testing when HTTP 200 hides a broken order</h1>
+  <p class="lede">I ran the same Helm release on three Kubernetes versions. Every readiness check passed, even when the application returned the wrong order.</p>
+
+  <h2>The test I wanted to fail</h2>
+  <p>Imagine a checkout service that always returns a valid response, but looks up the wrong order. The pod can stay ready and the request can still return HTTP 200. A release check that records only availability would approve the change.</p>
+  <p>I created three separate single-node kind clusters, running Kubernetes 1.34.11, 1.35.8 and 1.36.4. On each I submitted the current manifests for server-side validation and checked that a removed Deployment API was rejected. Then I tested what a user would receive.</p>
+  <h2>One request, three checks</h2>
+  <p>The same sequence ran on each cluster. I sent the request through the Kubernetes Service proxy and compared the body with a known fixture.</p>
+  <table>
+    <thead><tr><th>Step</th><th>Response body</th><th>Decision</th></tr></thead>
+    <tbody>
+      <tr><td>Revision 1</td><td><code>order-42-ready</code></td><td>Proceed</td></tr>
+      <tr><td>Fault injected</td><td><code>wrong-order</code></td><td>Stop</td></tr>
+      <tr><td>Helm rollback</td><td><code>order-42-ready</code></td><td>Recovered</td></tr>
+    </tbody>
+  </table>
+  <p class="source">See the <a href="https://github.com/vjsairam/eks-upgrade-readiness-lab/tree/main/evidence">per-version test results</a> and <a href="https://github.com/vjsairam/eks-upgrade-readiness-lab">rehearsal instructions</a>.</p>
+  <h2>What I would put in an EKS change plan</h2>
+  <p>Ask the service owner for one invariant that matters to a customer. For an order lookup, a synthetic customer should get the expected order ID and state. Run the same check before the change, during the rollout and after recovery. Keep the expected value outside the application release so a faulty release cannot change both sides of the comparison.</p>
+  <p>The rehearsal proves that this test can catch a workload regression across the three versions. I did not upgrade a running EKS control plane or restore a database. Both need their own recovery plan.</p>
+  <p>When prioritizing a fleet, I use the <a href="../../eks-cost/">EKS cost calculator</a> to quantify the cost of waiting. I still hold the upgrade if the application check fails.</p>
+  <div class="cta">
+    <p>Planning an EKS upgrade window? <a href="../../assessment/eks/">See the assessment</a>.</p>
+  </div>
+
+  <footer class="contact">
+    <a href="mailto:sai@vjsairam.com">sai@vjsairam.com</a>
+    <a href="https://github.com/vjsairam">GitHub</a>
+    <a href="../../notes/feed.xml">RSS</a>
+  </footer>
+</main>
+</body>
+</html>

@@ -13,10 +13,15 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../../assets/site.css">
 <script src="timeline.js" defer></script>
+<link rel="canonical" href="https://vjsairam.com/notes/vllm-startup/">
+<link rel="alternate" type="application/rss+xml" title="Sai Ram | Engineering notes" href="https://vjsairam.com/notes/feed.xml">
 </head>
 <body>
 <main>
-  <p class="crumb"><a href="../../">Sai Ram</a></p>
+  <nav class="mast" aria-label="Main"><a href="../../">Sai Ram</a>
+    <a href="../../services/">Services</a>
+    <a href="../../tools/">Tools</a>
+    <a href="../../notes/">Notes</a></nav>
   <h1>Where 7m 40s of vLLM startup went</h1>
   <p class="lede">In my August autoscaling run, the HPA that KEDA manages asked for a second vLLM
   replica about 10 seconds after the load started. The new pod was Ready 7 minutes 40 seconds later,
@@ -122,6 +127,8 @@ kubectl get pod POD -n NAMESPACE -o jsonpath=\
     <li><strong>Where the image comes from and how big it is.</strong> A multi-gigabyte image pulled
     from a public registry onto a fresh node is worth timing on its own.</li>
   </ol>
+
+  <p class="cta">Deciding how much GPU capacity to keep warm? See my <a href="../../assessment/">AI workload cost assessment</a> or <a href="../../explorer/">compare inference costs</a>.</p>
 
   <div class="contact">
     <a href="mailto:sai@vjsairam.com">sai@vjsairam.com</a>
