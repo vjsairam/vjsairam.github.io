@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Sai Ram | Engineering notes</title>
+    <link>https://vjsairam.com/notes/</link>
+    <description>Lab results on Kubernetes, AI infrastructure and TLS.</description>
+    <language>en</language>
+    <item>
+      <title>Kubernetes upgrade testing when HTTP 200 hides a broken order</title>
+      <link>https://vjsairam.com/notes/eks-upgrade-testing/</link>
+      <guid>https://vjsairam.com/notes/eks-upgrade-testing/</guid>
+      <description>I ran the same Helm release on three Kubernetes versions. Every readiness check passed, even when the application returned the wrong order.</description>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Why NGINX served the old certificate after cert-manager renewed it</title>
+      <link>https://vjsairam.com/notes/certificate-renewal/</link>
+      <guid>https://vjsairam.com/notes/certificate-renewal/</guid>
+      <description>The issuer recorded revision 2 while a fresh HTTPS connection still received revision 1. I tested which checks could catch that gap before closing a renewal ticket.</description>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Testing hybrid TLS rollback on Kubernetes</title>
+      <link>https://vjsairam.com/notes/hybrid-tls/</link>
+      <guid>https://vjsairam.com/notes/hybrid-tls/</guid>
+      <description>A gateway rollout passed 1,600 application requests. A separate client that required hybrid key exchange could use the new gateway and failed on the recovery path.</description>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Where 7m 40s of vLLM startup went</title>
+      <link>https://vjsairam.com/notes/vllm-startup/</link>
+      <guid>https://vjsairam.com/notes/vllm-startup/</guid>
+      <description>A KEDA scale-up on EKS, second by second. Measure image pulls, model loading and readiness on an existing GPU node.</description>
+      <pubDate>Sun, 11 Oct 2026 00:00:00 GMT</pubDate>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI inference and Amazon EKS cost tools | Sai Ram</title>
+<meta name="description" content="Estimate EKS extended support costs, compare vLLM with managed APIs and inspect sample Kubernetes model serving reports.">
+<link rel="canonical" href="https://vjsairam.com/tools/">
+<link rel="alternate" type="application/rss+xml" title="Sai Ram | Engineering notes" href="https://vjsairam.com/notes/feed.xml">
+<meta property="og:url" content="https://vjsairam.com/tools/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI inference and Amazon EKS cost tools | Sai Ram">
+<meta property="og:description" content="Estimate EKS extended support costs, compare vLLM with managed APIs and inspect sample Kubernetes model serving reports.">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<main>
+  <nav class="mast" aria-label="Main"><a href="../">Sai Ram</a>
+    <a href="../services/">Services</a>
+    <a href="../tools/" aria-current="page">Tools</a>
+    <a href="../notes/">Notes</a></nav>
+  <h1>Tools and sample reports</h1>
+  <p class="lede">Try the calculators in your browser. Neither needs cloud credentials or a billing export.</p>
+  <div class="entries">
+    <section>
+      <h3><a href="../explorer/">AI inference cost explorer</a></h3>
+      <p>Change volume, task and utilization to see how cost per correct answer changes. The model uses my August 2026 AWS benchmark.</p>
+    </section>
+    <section>
+      <h3><a href="../eks-cost/">EKS extended support cost calculator</a></h3>
+      <p>Compare the standard and extended support charges for the same number of cluster hours.</p>
+    </section>
+    <section>
+      <h3><a href="../dashboard/">Inference benchmark dashboard</a></h3>
+      <p>Inspect measured cost, quality, latency, failure drills and scaling behavior. <a href="https://github.com/vjsairam/ai-inference-cost-optimization">Reproduce the benchmark</a>.</p>
+    </section>
+    <section>
+      <h3><a href="../inferaudit/sample/">inferaudit sample report</a></h3>
+      <p>Explore a reconstructed lab snapshot. <a href="https://github.com/vjsairam/inferaudit">Run the read-only tool</a> to review startup times, reliability and access settings in your own cluster.</p>
+    </section>
+  </div>
+
+  <footer class="contact">
+    <a href="mailto:sai@vjsairam.com">sai@vjsairam.com</a>
+    <a href="https://github.com/vjsairam">GitHub</a>
+    <a href="../notes/feed.xml">RSS</a>
+  </footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amazon EKS extended support cost calculator | Sai Ram</title>
+<meta name="description" content="Calculate the additional Amazon EKS version support charge for a delayed Kubernetes upgrade. Compare standard and extended fees in US dollars.">
+<link rel="canonical" href="https://vjsairam.com/eks-cost/">
+<link rel="alternate" type="application/rss+xml" title="Sai Ram | Engineering notes" href="https://vjsairam.com/notes/feed.xml">
+<meta property="og:url" content="https://vjsairam.com/eks-cost/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Amazon EKS extended support cost calculator | Sai Ram">
+<meta property="og:description" content="Calculate the additional Amazon EKS version support charge for a delayed Kubernetes upgrade. Compare standard and extended fees in US dollars.">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="cost.js" defer></script>
+</head>
+<body>
+<main>
+  <nav class="mast" aria-label="Main"><a href="../">Sai Ram</a>
+    <a href="../services/">Services</a>
+    <a href="../tools/">Tools</a>
+    <a href="../notes/">Notes</a></nav>
+  <h1>Amazon EKS extended support cost calculator</h1>
+  <p class="lede">How much does waiting to upgrade cost? Count only the clusters and days you expect to spend in extended support.</p>
+  <div class="controls" id="estimate" hidden>
+    <div class="fields">
+      <label>Clusters in extended support
+        <input id="clusters" type="number" inputmode="numeric" min="0" max="100000" required value="10" aria-describedby="range">
+      </label>
+      <label>Full days per cluster
+        <input id="days" type="number" inputmode="numeric" min="0" max="366" required value="30" aria-describedby="range">
+      </label>
+    </div>
+    <p id="range" class="note">Enter whole numbers from 0 to 100,000 clusters and 0 to 366 days.</p>
+    <div aria-live="polite" aria-atomic="true">
+      <p id="error" class="bad" hidden>Check the highlighted values. Both fields need whole numbers in range.</p>
+      <div id="totals">
+        <p class="premium"><strong id="extra"></strong> extra in USD</p>
+        <dl>
+          <dt>Cluster hours</dt><dd id="hours"></dd>
+          <dt>Standard support</dt><dd id="standard"></dd>
+          <dt>Extended support</dt><dd id="extended"></dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+  <noscript><p>Enable JavaScript to enter your own figures, or use the calculation below.</p></noscript>
+  <h2>How to check the estimate</h2>
+  <p>At the <a href="https://aws.amazon.com/eks/pricing/">AWS list prices</a> checked on 20 December 2026, standard support costs $0.10 per cluster hour and extended support costs $0.60. The difference is $0.50.</p>
+  <p>For example, 10 clusters × 30 days × 24 hours × $0.50 adds <strong>$3,600</strong> to the version support charge.</p>
+  <p>Check the <a href="https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html">EKS support calendar</a> and your upgrade policy first. For clusters with different deadlines, calculate each group separately and add the premiums.</p>
+  <p class="note">This estimate assumes continuous operation at one tier for the entire period. It excludes worker nodes, extra capacity, taxes, discounts and migration costs. Compare those costs before deciding whether to accelerate an upgrade.</p>
+  <div class="cta">
+    <p><strong>Which clusters can move first?</strong> Review a <a href="https://github.com/vjsairam/eks-upgrade-readiness-lab/blob/main/evidence/assessment.md">sample upgrade plan</a> or <a href="../assessment/eks/">see the EKS readiness assessment</a>.</p>
+    <p><a class="button" href="mailto:sai@vjsairam.com?subject=EKS%20cost%20calculator%20follow-up%20call">Discuss the estimate by email</a></p>
+  </div>
+
+  <footer class="contact">
+    <a href="mailto:sai@vjsairam.com">sai@vjsairam.com</a>
+    <a href="https://github.com/vjsairam">GitHub</a>
+    <a href="../notes/feed.xml">RSS</a>
+  </footer>
+</main>
+</body>
+</html>

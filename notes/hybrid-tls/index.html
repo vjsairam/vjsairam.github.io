@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testing hybrid TLS rollback on Kubernetes | Sai Ram</title>
+<meta name="description" content="A gateway rollout passed 1,600 application requests. A separate client that required hybrid key exchange could use the new gateway and failed on the recovery path.">
+<link rel="canonical" href="https://vjsairam.com/notes/hybrid-tls/">
+<link rel="alternate" type="application/rss+xml" title="Sai Ram | Engineering notes" href="https://vjsairam.com/notes/feed.xml">
+<meta property="og:url" content="https://vjsairam.com/notes/hybrid-tls/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Testing hybrid TLS rollback on Kubernetes | Sai Ram">
+<meta property="og:description" content="A gateway rollout passed 1,600 application requests. A separate client that required hybrid key exchange could use the new gateway and failed on the recovery path.">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<main>
+  <nav class="mast" aria-label="Main"><a href="../../">Sai Ram</a>
+    <a href="../../services/">Services</a>
+    <a href="../../tools/">Tools</a>
+    <a href="../../notes/">Notes</a></nav>
+  <p class="crumb"><a href="../">Engineering notes</a> &middot; <time datetime="2026-12-20">20 December 2026</time></p>
+  <h1>Testing hybrid TLS rollback on Kubernetes</h1>
+  <p class="lede">A gateway rollout passed 1,600 application requests. A separate client that required hybrid key exchange could use the new gateway and failed on the recovery path.</p>
+
+  <h2>What changed at the gateway</h2>
+  <p>I ran two NGINX gateways in a disposable Kubernetes cluster. Both used the same RSA certificate. I changed the TLS 1.3 key exchange options on the client-facing connection. The test only covers that hop.</p>
+  <p>One client offered only X25519. The default profile could also negotiate X25519MLKEM768. During the canary I directed every tenth connection from each profile to the candidate. I then switched the edge Service to the candidate and finally back to the original gateway.</p>
+  <h2>Which clients could come back?</h2>
+  <table>
+    <thead><tr><th>Client</th><th>Original gateway</th><th>Candidate</th></tr></thead>
+    <tbody>
+      <tr><td>Classical</td><td>X25519</td><td>X25519</td></tr>
+      <tr><td>Default</td><td>X25519</td><td>X25519MLKEM768</td></tr>
+      <tr><td>Hybrid only</td><td>Handshake failed</td><td>Order received</td></tr>
+    </tbody>
+  </table>
+  <p class="source">The hybrid-only checks were separate controls. See the <a href="https://github.com/vjsairam/kubernetes-hybrid-tls-migration-lab/blob/main/evidence/report.md">latency and compatibility matrix</a> and <a href="https://github.com/vjsairam/kubernetes-hybrid-tls-migration-lab">lab setup</a>.</p>
+  <h2>What the stopwatch missed</h2>
+  <p>The two regular profiles returned the expected order on all 1,600 requests. All 41 extra probes during the switches also passed. Rollback took 0.755 seconds from starting Helm through confirmation with five consecutive correct responses. A short interruption between samples could still go undetected.</p>
+  <p>The hybrid-only control failed against the original gateway as expected. Before requiring hybrid key exchange for a client, I would first verify a compatible recovery endpoint. I would also repeat the test with the actual client libraries, proxies and load profile. This run used one OpenSSL stack on one local node.</p>
+  <div class="cta">
+    <p>Reviewing which gateways and certificates serve your clients? <a href="../../assessment/certificates/">See the assessment</a>.</p>
+  </div>
+
+  <footer class="contact">
+    <a href="mailto:sai@vjsairam.com">sai@vjsairam.com</a>
+    <a href="https://github.com/vjsairam">GitHub</a>
+    <a href="../../notes/feed.xml">RSS</a>
+  </footer>
+</main>
+</body>
+</html>

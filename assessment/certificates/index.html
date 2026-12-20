@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Certificate lifecycle assessment | Sai Ram</title>
+<meta name="description" content="Trace a renewal from the certificate inventory to a live TLS endpoint and find where issuance, deployment or verification can fail.">
+<link rel="canonical" href="https://vjsairam.com/assessment/certificates/">
+<link rel="alternate" type="application/rss+xml" title="Sai Ram | Engineering notes" href="https://vjsairam.com/notes/feed.xml">
+<meta property="og:url" content="https://vjsairam.com/assessment/certificates/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Certificate lifecycle assessment | Sai Ram">
+<meta property="og:description" content="Trace a renewal from the certificate inventory to a live TLS endpoint and find where issuance, deployment or verification can fail.">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<main>
+  <nav class="mast" aria-label="Main"><a href="../../">Sai Ram</a>
+    <a href="../../services/">Services</a>
+    <a href="../../tools/">Tools</a>
+    <a href="../../notes/">Notes</a></nav>
+  <p class="crumb"><a href="../../services/">All consulting services</a></p>
+  <h1>Certificate lifecycle assessment</h1>
+  <p class="lede">Trace a renewal from the certificate inventory to a live TLS endpoint and find where issuance, deployment or verification can fail.</p>
+
+  <h2>When this helps</h2>
+  <p>A supplier reports a renewal, the platform marks it complete, and the service owner still has to answer which certificate users receive. Start with one service and its agreed endpoints.</p>
+  <h2>What I check</h2>
+  <ol class="steps">
+    <li>Match approved inventory and supplier records to hostnames, owners, issuers, expiry dates and renewal methods. Flag unknown owners and missing records.</li>
+    <li>Follow a staged renewal through the serving gateway. Check trust, hostname and the served certificate against the expected revision on a fresh connection.</li>
+    <li>Rehearse a stale deployment and recovery in an agreed test environment. Record what changed and which checks should stop the release.</li>
+  </ol>
+  <h2>What you receive</h2>
+  <p>An ownership and expiry inventory, a report of differences between releases, and a repeatable deployment and recovery checklist. The report identifies endpoints outside the sample and names outstanding decisions for the service owner.</p>
+  <p>See <a href="../../notes/certificate-renewal/">the certificate renewal rehearsal</a> and the <a href="https://github.com/vjsairam/crypto-agility-platform-lab/blob/main/evidence/report.md">five stages of the sample report</a>. For a gateway migration, see the <a href="../../notes/hybrid-tls/">client compatibility test</a>.</p>
+  <div class="cta">
+    <p>Tell me how you issue certificates, which gateway serves them and what you need to verify. Include your time zone. Please leave out credentials, private keys and production data.</p>
+    <p><a class="button" href="mailto:sai@vjsairam.com?subject=Certificate%20lifecycle%20assessment%20call">Request a call by email</a></p>
+  </div>
+  <p class="note">We agree on data handling before sharing any records. My <a href="../#data">data retention and deletion terms</a> apply.</p>
+
+  <footer class="contact">
+    <a href="mailto:sai@vjsairam.com">sai@vjsairam.com</a>
+    <a href="https://github.com/vjsairam">GitHub</a>
+    <a href="../../notes/feed.xml">RSS</a>
+  </footer>
+</main>
+</body>
+</html>

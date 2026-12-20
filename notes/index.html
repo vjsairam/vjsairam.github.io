@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Engineering notes on Kubernetes, AI inference and TLS | Sai Ram</title>
+<meta name="description" content="Practical engineering articles by Sai Ram on GPU startup, Kubernetes upgrade testing, certificate renewal and hybrid TLS. Includes measurements and reproducible labs.">
+<link rel="canonical" href="https://vjsairam.com/notes/">
+<link rel="alternate" type="application/rss+xml" title="Sai Ram | Engineering notes" href="https://vjsairam.com/notes/feed.xml">
+<meta property="og:url" content="https://vjsairam.com/notes/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Engineering notes on Kubernetes, AI inference and TLS | Sai Ram">
+<meta property="og:description" content="Practical engineering articles by Sai Ram on GPU startup, Kubernetes upgrade testing, certificate renewal and hybrid TLS. Includes measurements and reproducible labs.">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<main>
+  <nav class="mast" aria-label="Main"><a href="../">Sai Ram</a>
+    <a href="../services/">Services</a>
+    <a href="../tools/">Tools</a>
+    <a href="../notes/" aria-current="page">Notes</a></nav>
+  <h1>Engineering notes</h1>
+  <p class="lede">What I tested, what broke and how to repeat the checks. <a href="feed.xml">Subscribe via RSS</a>.</p>
+  <div class="entries">
+    <article>
+      <time datetime="2026-12-20">20 December 2026</time>
+      <h3><a href="eks-upgrade-testing/">Kubernetes upgrade testing when HTTP 200 hides a broken order</a></h3>
+      <p>I ran the same Helm release on three Kubernetes versions. Every readiness check passed, even when the application returned the wrong order.</p>
+    </article>
+    <article>
+      <time datetime="2026-12-20">20 December 2026</time>
+      <h3><a href="certificate-renewal/">Why NGINX served the old certificate after cert-manager renewed it</a></h3>
+      <p>The issuer recorded revision 2 while a fresh HTTPS connection still received revision 1. I tested which checks could catch that gap before closing a renewal ticket.</p>
+    </article>
+    <article>
+      <time datetime="2026-12-20">20 December 2026</time>
+      <h3><a href="hybrid-tls/">Testing hybrid TLS rollback on Kubernetes</a></h3>
+      <p>A gateway rollout passed 1,600 application requests. A separate client that required hybrid key exchange could use the new gateway and failed on the recovery path.</p>
+    </article>
+    <article>
+      <time datetime="2026-10-11">11 October 2026</time>
+      <h3><a href="vllm-startup/">Where 7m 40s of vLLM startup went</a></h3>
+      <p>A KEDA scale-up on EKS, second by second. Measure image pulls, model loading and readiness on an existing GPU node.</p>
+    </article>
+  </div>
+
+  <footer class="contact">
+    <a href="mailto:sai@vjsairam.com">sai@vjsairam.com</a>
+    <a href="https://github.com/vjsairam">GitHub</a>
+    <a href="../notes/feed.xml">RSS</a>
+  </footer>
+</main>
+</body>
+</html>

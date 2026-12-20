@@ -3,58 +3,79 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sai Ram | vLLM and GPU serving on Kubernetes</title>
-<meta name="description" content="Sai Ram, AI infrastructure engineer. vLLM and GPU serving on Kubernetes and AWS EKS, inference cost and autoscaling. Contract work, Chennai, India.">
-<link rel="stylesheet" href="assets/site.css">
+<title>AI infrastructure and Kubernetes consulting | Sai Ram</title>
+<meta name="description" content="Sai Ram helps teams measure GPU inference costs, plan Amazon EKS upgrades and verify certificate renewals. Remote consulting from Chennai, India.">
+<link rel="canonical" href="https://vjsairam.com/">
+<link rel="alternate" type="application/rss+xml" title="Sai Ram | Engineering notes" href="https://vjsairam.com/notes/feed.xml">
+<meta property="og:url" content="https://vjsairam.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI infrastructure and Kubernetes consulting | Sai Ram">
+<meta property="og:description" content="Sai Ram helps teams measure GPU inference costs, plan Amazon EKS upgrades and verify certificate renewals. Remote consulting from Chennai, India.">
+<link rel="stylesheet" href="./assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Sai Ram", "url": "https://vjsairam.com/", "sameAs": ["https://github.com/vjsairam"], "jobTitle": "AI infrastructure and Kubernetes consultant"}</script>
 </head>
 <body>
-<main>
-  <h1>Sai Ram</h1>
-  <p class="lede">AI infrastructure engineer, vLLM and GPU serving on Kubernetes &middot; Chennai, India</p>
+<main class="home">
+  <nav class="mast" aria-label="Main"><a href="./" aria-current="page">Sai Ram</a>
+    <a href="./services/">Services</a>
+    <a href="./tools/">Tools</a>
+    <a href="./notes/">Notes</a></nav>
+  <p class="label">Chennai, India &middot; Available remotely</p>
+  <h1>AI infrastructure and Kubernetes consulting</h1>
+  <p class="lede">I help teams decide when to keep GPUs running, which EKS clusters to upgrade first and how to verify that a rollout worked.</p>
+  <div class="actions">
+    <a class="button" href="mailto:sai@vjsairam.com?subject=Introductory%20call%20about%20infrastructure">Request a call by email</a>
+    <a href="services/">Compare assessments</a>
+  </div>
+  <p class="note">Send the problem and your time zone to <a href="mailto:sai@vjsairam.com">sai@vjsairam.com</a>.</p>
 
-  <p>On a consulting engagement I designed a vLLM serving stack on AWS EKS and cut
-  inference compute cost by about 40% by moving eligible workloads to Spot GPUs with graceful interruption
-  handling. I have 15 years of experience in infrastructure and platform engineering, hold CKA and CKS, and have merged work in
-  <a href="https://github.com/NVIDIA/k8s-device-plugin/pulls?q=is%3Apr+author%3Avjsairam+is%3Amerged">NVIDIA's Kubernetes device plugin</a>,
-  <a href="https://github.com/llm-d/llm-d-router/pull/3414">llm-d</a> and
-  <a href="https://github.com/kedacore/keda/pulls?q=is%3Apr+author%3Avjsairam+is%3Amerged">KEDA</a>.</p>
+  <aside class="result" aria-label="Consulting result">
+    <strong>About 40% lower inference compute cost</strong>
+    <p>On one engagement I designed a vLLM service on Amazon EKS. I moved eligible workloads to Spot GPUs and built in graceful handling of interruptions.</p>
+  </aside>
 
-  <h2>Try it</h2>
-  <p><a href="explorer/">AI inference cost explorer</a>: hosted model API, your own GPU, or a
-  mix? Set your volume and constraints and see what each option costs per correct answer,
-  from measured runs.</p>
-  <p><a href="dashboard/">Sample results dashboard</a>: evidence from my own benchmark
-  runs, covering cost, routing, service targets, failure drills and autoscaling.</p>
-
-  <h2>Recent work</h2>
-  <p><a href="https://github.com/vjsairam/ai-inference-cost-optimization">Inference Cost
-  Optimization</a> is a reproducible, open case study for deciding when a managed model API,
-  a private vLLM service, or a policy-routed hybrid is the lower-cost choice after quality,
-  latency, security, and reliability constraints are applied. Eight published runs so far,
-  measured with Prometheus, Grafana, and DCGM, including autoscaling under load with KEDA.
-  Each result lists its date and source.</p>
-
-  <h2>Notes</h2>
-  <p><a href="notes/vllm-startup/">Where 7m 40s of vLLM startup went</a>: one KEDA scale-up,
-  second by second, from the run's events and pod status, and how to check your own cluster.</p>
+  <h2>Engineering case studies</h2>
+  <div class="entries">
+    <section>
+      <h3><a href="notes/vllm-startup/">Can a second GPU replica catch a traffic spike?</a></h3>
+      <p>In my sustained load test on AWS, scaling started in about 10 seconds. The second replica took another 7 minutes 40 seconds to become ready on an existing GPU node. Short spikes still need a separate test.</p>
+    </section>
+    <section>
+      <h3><a href="notes/eks-upgrade-testing/">Would you approve an upgrade on HTTP 200 alone?</a></h3>
+      <p>On three local Kubernetes versions, a deployment passed readiness checks but returned the wrong order. One response check caught the error and verified recovery.</p>
+    </section>
+    <section>
+      <h3><a href="notes/certificate-renewal/">Which certificate did the customer actually receive?</a></h3>
+      <p>After cert-manager renewed a lab certificate, NGINX kept serving the old one. I traced the difference through deployment and rollback.</p>
+    </section>
+    <section>
+      <h3><a href="notes/hybrid-tls/">Can every client use the TLS rollback path?</a></h3>
+      <p>All 1,600 application requests passed in my Kubernetes lab. A separate hybrid-only client exposed a limit in the recovery plan.</p>
+    </section>
+  </div>
+  <p><a href="notes/">All engineering notes</a> &nbsp; <a href="notes/feed.xml">Subscribe via RSS</a></p>
 
   <h2>Tools</h2>
-  <p><a href="https://github.com/vjsairam/inferaudit">inferaudit</a> is a read-only review of how
-  AI models are served on a Kubernetes cluster: startup timelines from Kubernetes events and
-  pod status, plus reliability and access checks on the configuration, in one HTML report. Here's
-  the <a href="inferaudit/sample/">sample report</a>, built from a reconstructed snapshot of my lab.</p>
+  <p><a href="explorer/">Compare AI inference costs</a> per correct answer for managed, self-hosted and hybrid serving.</p>
+  <p><a href="eks-cost/">Estimate the EKS extended support premium</a> for your cluster count and upgrade window.</p>
+  <p><a href="tools/">See all tools and sample reports</a></p>
 
   <h2>Work with me</h2>
-  <p>I start with one model service and measure response time, errors, idle GPU time and compute cost. Then I test
-  one change in staging, such as scaling down at quiet hours or moving to Spot GPUs, and check that it can be rolled
-  back. You keep the load test and the dashboard. If you're still choosing between a managed model API and your own
-  GPUs, see the <a href="assessment/">AI workload cost assessment</a>. Email me with the model, what it runs on and
-  what you want to improve.</p>
+  <p>Choose an assessment for <a href="assessment/">AI workload cost</a>, <a href="assessment/eks/">EKS upgrade readiness</a> or <a href="assessment/certificates/">certificate renewal and deployment</a>.</p>
+  <p>I have 15 years of infrastructure and platform engineering experience, including work in regulated environments. I hold CKA and CKS certifications.</p>
 
-  <div class="contact">
+  <h2>Open source</h2>
+  <p>My contributions include merged changes to
+  <a href="https://github.com/NVIDIA/k8s-device-plugin/pulls?q=is%3Apr+author%3Avjsairam+is%3Amerged">NVIDIA's Kubernetes device plugin</a>,
+  <a href="https://github.com/llm-d/llm-d-router/pull/3414">llm-d</a> and
+  <a href="https://github.com/kedacore/keda/pulls?q=is%3Apr+author%3Avjsairam+is%3Amerged">KEDA</a>.
+  I also built <a href="https://github.com/vjsairam/inferaudit">inferaudit</a> to review AI model serving on Kubernetes.</p>
+
+  <footer class="contact">
     <a href="mailto:sai@vjsairam.com">sai@vjsairam.com</a>
     <a href="https://github.com/vjsairam">GitHub</a>
-  </div>
+    <a href="./notes/feed.xml">RSS</a>
+  </footer>
 </main>
 </body>
 </html>
