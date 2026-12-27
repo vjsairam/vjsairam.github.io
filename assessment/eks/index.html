@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Amazon EKS upgrade readiness assessment | Sai Ram</title>
-<meta name="description" content="Decide which clusters to upgrade first, what could block the change and how to verify that applications still work.">
+<title>Amazon EKS upgrades at a fixed price | Sai Ram</title>
+<meta name="description" content="One Amazon EKS cluster upgraded by up to three Kubernetes versions for a fixed $2,500, tested in staging first. Paid in steps as each stage passes.">
 <link rel="canonical" href="https://vjsairam.com/assessment/eks/">
 <link rel="alternate" type="application/rss+xml" title="Sai Ram | Engineering notes" href="https://vjsairam.com/notes/feed.xml">
 <meta property="og:url" content="https://vjsairam.com/assessment/eks/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Amazon EKS upgrade readiness assessment | Sai Ram">
-<meta property="og:description" content="Decide which clusters to upgrade first, what could block the change and how to verify that applications still work.">
+<meta property="og:title" content="Amazon EKS upgrades at a fixed price | Sai Ram">
+<meta property="og:description" content="One Amazon EKS cluster upgraded by up to three Kubernetes versions for a fixed $2,500, tested in staging first. Paid in steps as each stage passes.">
 <link rel="stylesheet" href="../../assets/site.css">
 </head>
 <body>
@@ -20,27 +20,48 @@
     <a href="../../tools/">Tools</a>
     <a href="../../notes/">Notes</a></nav>
   <p class="crumb"><a href="../../services/">All consulting services</a></p>
-  <h1>Amazon EKS upgrade readiness assessment</h1>
-  <p class="lede">Decide which clusters to upgrade first, what could block the change and how to verify that applications still work.</p>
+  <h1>Amazon EKS upgrades at a fixed price</h1>
+  <p class="lede">I upgrade one cluster by up to three Kubernetes versions for $2,500, one version at a time. Staging goes first, and production moves only after your own checks pass.</p>
 
   <h2>When this helps</h2>
-  <p>You have an approaching support deadline, or your bill already includes a premium for older clusters. The team needs a change window and evidence that a representative workload can move safely.</p>
-  <h2>What I check</h2>
+  <p>Your cluster is on a version AWS has stopped supporting, or soon will. On extended support it costs $0.60 an hour instead of $0.10, about $365 more a month. When extended support ends, AWS upgrades the control plane itself and leaves most nodes and add-ons for you to update.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>EKS version</th><th>Extra charge starts</th><th>AWS upgrades it after</th></tr></thead>
+    <tbody>
+      <tr><td>1.32</td><td>23 March 2026</td><td>23 March 2027</td></tr>
+      <tr><td>1.33</td><td>29 July 2026</td><td>29 July 2027</td></tr>
+      <tr><td>1.34</td><td>2 December 2026</td><td>2 December 2027</td></tr>
+      <tr><td>1.35</td><td>27 March 2027</td><td>27 March 2028</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Dates from the <a href="https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html">AWS support calendar</a>, checked on 27 December 2026. <a href="../../eks-cost/">Work out the extra charge</a> for your own clusters.</p>
+
+  <h2>How it works and when you pay</h2>
   <ol class="steps">
-    <li>Map cluster versions, owners and support dates from an agreed inventory. Calculate the incremental charge for the planned delay.</li>
-    <li>Review upgrade insights, removed APIs, add-on versions and node compatibility for the next version.</li>
-    <li>Agree on a critical user action and expected response. Rehearse the workload in staging and check recovery after an intentionally faulty application release.</li>
+    <li><strong>Check, $500.</strong> I review removed APIs, add-ons, nodes and your Terraform, then write the upgrade order and list anything that blocks it. The plan is yours to keep. If you go ahead, the $500 counts towards the $2,500.</li>
+    <li><strong>Staging, $1,000 once it passes.</strong> We agree on the user actions that must keep working. I upgrade staging one version at a time and run those checks after each step.</li>
+    <li><strong>Production, $1,000 once it passes.</strong> I repeat the same steps in a change window you choose, with your engineer available.</li>
   </ol>
-  <h2>What you receive</h2>
-  <p>A prioritized cluster list, a decision for each proposed change, unresolved blockers with owners, and repeatable checks for the change window. I document application recovery separately from the available options for the managed control plane. Production changes require separate agreement.</p>
-  <h2>Example decision</h2>
-  <p>In my <a href="https://github.com/vjsairam/eks-upgrade-readiness-lab/blob/main/evidence/assessment.md">sample assessment</a>, a synthetic cluster costs an extra $360 over 30 days. I put it on hold pending a networking add-on review, application tests and a recovery rehearsal.</p>
-  <p><a href="../../eks-cost/">Estimate your EKS premium</a> or read <a href="../../notes/eks-upgrade-testing/">how a healthy release returned the wrong order</a>.</p>
+
+  <h2>If something goes wrong</h2>
+  <p>AWS lets you <a href="https://docs.aws.amazon.com/eks/latest/userguide/rollback-cluster.html">roll the control plane back</a> by one version within seven days of an upgrade, if the cluster meets its conditions. Nodes and add-ons have to be moved back separately. Before each step we write down what would make us stop, who decides and how we go back. I don't start the next version until you accept the last one, because that ends the option to undo it.</p>
+
+  <h2>What the price covers</h2>
+  <ul>
+    <li>One production cluster and its staging copy, in one AWS account and region.</li>
+    <li>The control plane, managed node groups or Karpenter nodes, and the standard EKS add-ons.</li>
+    <li>The matching changes to your Terraform or OpenTofu code, sent as pull requests.</li>
+  </ul>
+  <p>Changes to application code, moving databases and building a missing staging cluster are separate. If the check shows the job is bigger than this, I tell you before you pay for anything else. More clusters are quoted after the check.</p>
+
+  <h2>Who does the work</h2>
+  <p>Me, Sai Ram. I completed 22 EKS upgrades in 2026, from 1.33 to 1.36, production included. I have spent 15 years in infrastructure and platform engineering and hold CKA and CKS. You can read a <a href="https://github.com/vjsairam/eks-upgrade-readiness-lab/blob/main/evidence/assessment.md">sample check</a> from my public lab, and <a href="../../notes/eks-upgrade-testing/">how a release that looked healthy returned the wrong order</a>. I'm based in Chennai, India, and work remotely.</p>
+
   <div class="cta">
-    <p>Tell me your approximate cluster count, oldest Kubernetes version and target change window. Include your time zone. Please leave out credentials, private keys and production data.</p>
-    <p><a class="button" href="mailto:sai@vjsairam.com?subject=EKS%20upgrade%20assessment%20call">Request a call by email</a></p>
+    <p><strong>To start,</strong> email three lines: your Kubernetes version, how many clusters you run, and when you'd like to be finished. Please leave out credentials, private keys and production data.</p>
+    <p><a class="button" href="mailto:sai@vjsairam.com?subject=EKS%20upgrade">Email me about your cluster</a></p>
   </div>
-  <p class="note">We agree on data handling before sharing any records. My <a href="../#data">data retention and deletion terms</a> apply.</p>
+  <p class="note">We agree on access and data handling before I touch anything. My <a href="../#data">data retention and deletion terms</a> apply.</p>
 
   <footer class="contact">
     <a href="mailto:sai@vjsairam.com">sai@vjsairam.com</a>
