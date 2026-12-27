@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Amazon EKS upgrades at a fixed price | Sai Ram</title>
-<meta name="description" content="One Amazon EKS cluster upgraded by up to three Kubernetes versions for a fixed $2,500, tested in staging first. Paid in steps as each stage passes.">
+<meta name="description" content="One Amazon EKS cluster upgraded by up to three Kubernetes versions for a fixed $2,500, tested in staging first. $500 for the check, then the rest as each stage passes.">
 <link rel="canonical" href="https://vjsairam.com/assessment/eks/">
 <link rel="alternate" type="application/rss+xml" title="Sai Ram | Engineering notes" href="https://vjsairam.com/notes/feed.xml">
 <meta property="og:url" content="https://vjsairam.com/assessment/eks/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Amazon EKS upgrades at a fixed price | Sai Ram">
-<meta property="og:description" content="One Amazon EKS cluster upgraded by up to three Kubernetes versions for a fixed $2,500, tested in staging first. Paid in steps as each stage passes.">
+<meta property="og:description" content="One Amazon EKS cluster upgraded by up to three Kubernetes versions for a fixed $2,500, tested in staging first. $500 for the check, then the rest as each stage passes.">
 <link rel="stylesheet" href="../../assets/site.css">
 </head>
 <body>
@@ -24,7 +24,7 @@
   <p class="lede">I upgrade one cluster by up to three Kubernetes versions for $2,500, one version at a time. Staging goes first, and production moves only after the checks we agreed pass and you say go.</p>
 
   <h2>When this helps</h2>
-  <p>Your cluster is on a version AWS has stopped supporting, or soon will. On extended support AWS charges $0.60 an hour for the cluster instead of $0.10, about $365 more a month. After extended support ends, AWS upgrades the control plane on its own schedule, and that upgrade can't be rolled back. Most nodes and add-ons are still yours to update.</p>
+  <p>Your cluster has left AWS standard support, or soon will. On extended support AWS charges $0.60 an hour for the cluster instead of $0.10, about $365 more a month. After extended support ends, AWS upgrades the control plane on its own schedule, and that upgrade can't be rolled back. Most nodes and add-ons are still yours to update.</p>
   <div class="table-wrap"><table>
     <thead><tr><th>EKS version</th><th>Extra charge starts</th><th>Extended support ends</th></tr></thead>
     <tbody>
@@ -45,7 +45,7 @@
   <p>If something outside the agreed work stops the job, you pay only for the work done, up to a limit we set before that stage. Stages that haven't started cost nothing.</p>
 
   <h2>If something goes wrong</h2>
-  <p>If your cluster is eligible, AWS lets you <a href="https://docs.aws.amazon.com/eks/latest/userguide/rollback-cluster.html">roll the control plane back</a> by one version within seven days of an upgrade. Nodes and add-ons need their own steps back. Before each step we write down what would make us stop, who decides and how we go back. I don't start the next version until you accept the last one, because that ends the option to undo it. If my work causes a problem, I fix it at no extra charge.</p>
+  <p>If your cluster is eligible, AWS lets you <a href="https://docs.aws.amazon.com/eks/latest/userguide/rollback-cluster.html">roll the control plane back</a> by one version within seven days of an upgrade. Nodes and add-ons need their own steps back. Before each step we write down what would make us stop, who decides and how we go back. I wait for your sign-off before starting the next version, because after that AWS can only go back one step. If my work causes a problem, I fix it at no extra charge.</p>
 
   <h2>What the price covers</h2>
   <ul>
