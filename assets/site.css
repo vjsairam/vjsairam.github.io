@@ -126,9 +126,11 @@ dd { margin: 0; text-align: right; font-weight: 600; }
 .bad { color: var(--warn); }
 .swatch { display: inline-block; width: 10px; height: 10px; margin-right: 6px; vertical-align: 0; }
 .chart { position: relative; height: 340px; margin-top: 8px; }
+.chart canvas { max-width: 100%; }
 
 /* tables with inline value bars */
 .table-wrap { overflow-x: auto; }
+.table-wrap + .note { margin-top: 12px; }
 table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
 th, td { text-align: left; padding: 8px 10px 8px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
 th { color: var(--muted); font-weight: 600; font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.05em; }
