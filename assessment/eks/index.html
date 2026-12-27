@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Amazon EKS upgrades at a fixed price | Sai Ram</title>
-<meta name="description" content="One Amazon EKS cluster upgraded by up to three Kubernetes versions for a fixed $2,500, tested in staging first. $500 for the check, then the rest as each stage passes.">
+<title>Amazon EKS upgrades, priced after a check | Sai Ram</title>
+<meta name="description" content="I check your Amazon EKS setup for $500, then give you a fixed price for the upgrade. Staging goes first, and you pay as each stage passes.">
 <link rel="canonical" href="https://vjsairam.com/assessment/eks/">
 <link rel="alternate" type="application/rss+xml" title="Sai Ram | Engineering notes" href="https://vjsairam.com/notes/feed.xml">
 <meta property="og:url" content="https://vjsairam.com/assessment/eks/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Amazon EKS upgrades at a fixed price | Sai Ram">
-<meta property="og:description" content="One Amazon EKS cluster upgraded by up to three Kubernetes versions for a fixed $2,500, tested in staging first. $500 for the check, then the rest as each stage passes.">
+<meta property="og:title" content="Amazon EKS upgrades, priced after a check | Sai Ram">
+<meta property="og:description" content="I check your Amazon EKS setup for $500, then give you a fixed price for the upgrade. Staging goes first, and you pay as each stage passes.">
 <link rel="stylesheet" href="../../assets/site.css">
 </head>
 <body>
@@ -20,8 +20,8 @@
     <a href="../../tools/">Tools</a>
     <a href="../../notes/">Notes</a></nav>
   <p class="crumb"><a href="../../services/">All consulting services</a></p>
-  <h1>Amazon EKS upgrades at a fixed price</h1>
-  <p class="lede">I upgrade one cluster by up to three Kubernetes versions for $2,500, one version at a time. Staging goes first, and production moves only after the checks we agreed pass and you say go.</p>
+  <h1>Amazon EKS upgrades, priced after a check</h1>
+  <p class="lede">I look at your setup first, then give you a fixed price for the upgrade. I move one version at a time. Staging goes first, and production moves only after the checks we agreed pass and you say go.</p>
 
   <h2>When this helps</h2>
   <p>Your cluster has left AWS standard support, or soon will. On extended support AWS charges $0.60 an hour for the cluster instead of $0.10, about $365 more a month. After extended support ends, AWS upgrades the control plane on its own schedule, and that upgrade can't be rolled back. Most nodes and add-ons are still yours to update.</p>
@@ -38,22 +38,22 @@
 
   <h2>How it works and when you pay</h2>
   <ol class="steps">
-    <li><strong>Check, $500.</strong> I review removed APIs, add-ons, nodes and your Terraform, then write the upgrade order and list anything that blocks it. I also tell you if the job doesn't fit this price. The plan is yours to keep, and if you go ahead the $500 counts towards the $2,500.</li>
-    <li><strong>Staging, $1,000 once it passes.</strong> Before I start, we write down the checks that must pass, the results we expect and who signs off. I upgrade staging one version at a time and send you the results after each step.</li>
-    <li><strong>Production, $1,000 once it passes.</strong> I repeat the same steps in change windows you choose, with your engineer available. Nothing starts without your written approval.</li>
+    <li><strong>Check, $500.</strong> I review removed APIs, add-ons, nodes and your Terraform, then write the upgrade order and list anything that blocks it. You get a fixed price for the upgrade in writing. The plan is yours to keep, and if you go ahead the $500 comes off that price.</li>
+    <li><strong>Staging, half of the balance once it passes.</strong> Before I start, we write down the checks that must pass, the results we expect and who signs off. I upgrade staging one version at a time and send you the results after each step.</li>
+    <li><strong>Production, the other half once it passes.</strong> I repeat the same steps in change windows you choose, with your engineer available. Nothing starts without your written approval.</li>
   </ol>
   <p>If something outside the agreed work stops the job, you pay only for the work done, up to a limit we set before that stage. Stages that haven't started cost nothing.</p>
 
   <h2>If something goes wrong</h2>
   <p>If your cluster is eligible, AWS lets you <a href="https://docs.aws.amazon.com/eks/latest/userguide/rollback-cluster.html">roll the control plane back</a> by one version within seven days of an upgrade. Nodes and add-ons need their own steps back. Before each step we write down what would make us stop, who decides and how we go back. I wait for your sign-off before starting the next version, because after that AWS can only go back one step. If my work causes a problem, I fix it at no extra charge.</p>
 
-  <h2>What the price covers</h2>
+  <h2>What an upgrade covers</h2>
   <ul>
     <li>One production cluster and its existing staging cluster, in one AWS account and region.</li>
     <li>The control plane, managed node groups or Karpenter nodes, and the standard EKS add-ons.</li>
     <li>The matching changes to your Terraform or OpenTofu code, sent as pull requests.</li>
   </ul>
-  <p>Changes to application code, moving databases and building or fixing staging are quoted separately, and so are more clusters. You pay AWS directly, and any taxes are extra.</p>
+  <p>Changes to application code, moving databases and building or fixing staging are priced separately, and so are more clusters. You pay AWS directly, and any taxes are extra.</p>
 
   <h2>Who does the work</h2>
   <p>Me, Sai Ram. I completed 22 EKS upgrades in 2026, across versions 1.33 to 1.36, production included. I have spent 15 years in infrastructure and platform engineering and hold CKA and CKS. You can read a <a href="https://github.com/vjsairam/eks-upgrade-readiness-lab/blob/main/evidence/assessment.md">sample check</a> from my public lab, and <a href="../../notes/eks-upgrade-testing/">how a release that looked healthy returned the wrong order</a>. I'm based in Chennai, India, and work remotely.</p>
